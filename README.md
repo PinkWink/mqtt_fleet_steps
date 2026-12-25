@@ -32,6 +32,7 @@ Each episode has a guide with its commands and tables.
 | 7 | [Sending State](episodes/07_sending_state/README.md) |
 | 8 | [Receiving Commands](episodes/08_receiving_commands/README.md) |
 | 9 | [A Ready-Made Bridge](episodes/09_a_ready_made_bridge/README.md) |
+| 10 | [Three Robots](episodes/10_three_robots/README.md) |
 
 ## License
 

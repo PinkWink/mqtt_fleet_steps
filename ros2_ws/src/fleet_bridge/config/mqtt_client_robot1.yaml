@@ -1,0 +1,33 @@
+# Episode 9: the ready-made bridge mqtt_client (ros-jazzy-mqtt-client) for robot1.
+#   ros2 launch mqtt_client standalone.launch.xml params_file:=<this file>
+# It carries ROS 2 messages as they are; the MQTT topics are under ros/, not under fleet/.
+/**/*:
+  ros__parameters:
+    broker:
+      host: localhost
+      port: 1883
+    bridge:
+      ros2mqtt:
+        ros_topics:
+          - /robot1/odom
+          - /robot1/amcl_pose
+        /robot1/odom:                    # as it is: the bytes of the ROS 2 message
+          mqtt_topic: ros/robot1/odom
+        /robot1/amcl_pose:               # the same message written as JSON
+          mqtt_topic: ros/robot1/amcl_pose
+          ros_type: geometry_msgs/msg/PoseWithCovarianceStamped
+          json: true
+          advanced:
+            ros:                         # AMCL keeps its last pose: ask for it
+              qos:
+                durability: transient_local
+                reliability: reliable
+            mqtt:                        # and let the broker keep it for late subscribers
+              retained: true
+      mqtt2ros:
+        mqtt_topics:
+          - ros/robot1/cmd_vel
+        ros/robot1/cmd_vel:              # a velocity from outside, straight to the wheels
+          ros_topic: /robot1/cmd_vel
+          ros_type: geometry_msgs/msg/Twist
+          json: true

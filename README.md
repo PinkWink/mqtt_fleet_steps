@@ -31,6 +31,7 @@ Each episode has a guide with its commands and tables.
 | 6 | [A ROS 2 Robot, Ready](episodes/06_a_ros2_robot/README.md) |
 | 7 | [Sending State](episodes/07_sending_state/README.md) |
 | 8 | [Receiving Commands](episodes/08_receiving_commands/README.md) |
+| 9 | [A Ready-Made Bridge](episodes/09_a_ready_made_bridge/README.md) |
 
 ## License
 

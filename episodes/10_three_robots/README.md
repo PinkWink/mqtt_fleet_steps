@@ -35,6 +35,9 @@ ros2 launch pink_factory factory.launch.py n:=3
 - `n:=3`: three robots, `robot1`, `robot2`, `robot3`, one in each charging bay
 - three times Nav2: wait until `Managed nodes are active` has come from the navigation of
   all three; that takes about half a minute
+- a small node, `nav_up`, starts the three Nav2 one after the other and says
+  `Nav2 is active for every robot` at the end. If one does not come up it tries again:
+  when many ROS 2 nodes start in the same moment, a service response sometimes gets lost
 - needs more of the computer than one robot: without a GPU the simulation runs slower
   than real time
 

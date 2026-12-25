@@ -40,7 +40,7 @@
     </load_composable_node>
 
     <group unless="$(var use_composition)">
-        <push-ros-namespace namespace="$(var namespace)"/>
+        <!-- the namespace is pushed once, by gz_bringup_launch.xml, which includes this file -->
         <node pkg="nav2_map_server" exec="map_server" name='map_server' output="screen">
             <param from="$(var params_file)"/>
             <param name='yaml_filename' value="$(var map)"/>

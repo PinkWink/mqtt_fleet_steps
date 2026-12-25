@@ -25,9 +25,9 @@ SILENT_AFTER = 3.0          # seconds without a state before a robot counts as s
 
 
 class Roster:
-    def __init__(self):
+    def __init__(self, client_id="who"):
         self.robots = {}    # name -> {"connection": ..., "state": {...}, "heard": time}
-        self.client = mqtt.Client(client_id="who")
+        self.client = mqtt.Client(client_id=client_id)
         self.client.on_connect = self.on_connect
         self.client.on_message = self.on_message
 

@@ -95,10 +95,18 @@ def setup(context):
             ctrl["general_goal_checker"]["xy_goal_tolerance"] = 0.10
             ctrl["progress_checker"].update(movement_time_allowance=3.0, required_movement_radius=0.1)
         # the parameter file needs the namespace as its root key: the nodes are /robotN/amcl, ...
-        acts.append(TimerAction(period=8.0 + 4.0 * i, actions=[IncludeLaunchDescription(
+        acts.append(TimerAction(period=8.0 + 2.0 * i, actions=[IncludeLaunchDescription(
             AnyLaunchDescriptionSource(os.path.join(navp, "launch", "gz_bringup_launch.xml")),
             launch_arguments={"namespace": ns, "params_file": write(f"nav2_{ns}.yaml", {ns: p}),
-                              "map": os.path.join(here, "maps", "pink_factory.yaml")}.items())]))
+                              "map": os.path.join(here, "maps", "pink_factory.yaml"),
+                              # Every Nav2 node is its own process and none starts by itself: with three
+                              # robots a service response sometimes got lost at startup and one Nav2 never
+                              # became active. scripts/nav_up.py starts them one after the other instead.
+                              "use_composition": "False", "autostart": "False"}.items())]))
+    if nav:      # starts the Nav2 of every robot, one after the other, and tries again if needed
+        acts.append(Node(package="pink_factory", executable="nav_up", output="screen",
+                         arguments=[f"robot{i + 1}" for i in range(n)],
+                         parameters=[{"use_sim_time": False}]))
     return acts
 
 

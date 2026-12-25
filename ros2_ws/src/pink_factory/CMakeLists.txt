@@ -23,5 +23,10 @@ install(
   DESTINATION lib/${PROJECT_NAME}
   RENAME factory_io
 )
+install(
+  PROGRAMS scripts/nav_up.py
+  DESTINATION lib/${PROJECT_NAME}
+  RENAME nav_up
+)
 
 ament_package()

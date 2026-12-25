@@ -94,7 +94,7 @@
     </load_composable_node>
 
     <group unless="$(var use_composition)">
-        <push-ros-namespace namespace="$(var namespace)"/>
+        <!-- the namespace is pushed once, by gz_bringup_launch.xml, which includes this file -->
         <node pkg="nav2_controller" exec="controller_server" output="screen">
             <param name='respawn' value="$(var use_respawn)"/>
             <param name='respawn_delay' value="2.0"/>

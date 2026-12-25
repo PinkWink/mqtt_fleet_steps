@@ -28,8 +28,10 @@ Each episode has a guide with its commands and tables.
 | 3 | [Topic Design](episodes/03_topic_design/README.md) |
 | 4 | [QoS, Retained Messages and the Last Will](episodes/04_qos_retained_last_will/README.md) |
 | 5 | [MQTT in Python](episodes/05_mqtt_in_python/README.md) |
+| 6 | [A ROS 2 Robot, Ready](episodes/06_a_ros2_robot/README.md) |
 
 ## License
 
 - code: [PolyForm Noncommercial License 1.0.0](LICENSE)
 - guides (`README.md`, `episodes/`): [CC BY-NC 4.0](LICENSE-docs.md)
+- `ros2_ws/src/pinky_pro`: a reduced copy of PinkLAB's Pinky Pro packages, Apache License 2.0 (see its `README.md`)

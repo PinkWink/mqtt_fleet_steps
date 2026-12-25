@@ -1,0 +1,267 @@
+frame: map
+narrow_aisle_width: 0.45
+belt_speed: 0.08
+parcel_size: 0.06
+parcels:
+- parcel_1
+- parcel_2
+- parcel_3
+- parcel_4
+- parcel_5
+- parcel_6
+parcel_store:
+- 0.0
+- 40.0
+belts:
+  conveyor_in:
+    yaw: 3.1416
+    start_x: 2.95
+    end_x: 2.4
+    y: 1.0
+    top_z: 0.13
+    cmd_topic: /model/conveyor_in/link/belt/track_cmd_vel
+  conveyor_out:
+    yaw: 0.0
+    start_x: 2.4
+    end_x: 2.95
+    y: -1.0
+    top_z: 0.13
+    cmd_topic: /model/conveyor_out/link/belt/track_cmd_vel
+  conveyor_sort:
+    yaw: 0.0
+    start_x: -0.75
+    end_x: 0.75
+    y: 1.85
+    top_z: 0.13
+    cmd_topic: /model/conveyor_sort/link/belt/track_cmd_vel
+nodes:
+  charge_1:
+    x: -2.7
+    y: 1.2
+    yaw: 0.0
+    what: charging bay
+  charge_2:
+    x: -2.7
+    y: 0.0
+    yaw: 0.0
+    what: charging bay
+  charge_3:
+    x: -2.7
+    y: -1.2
+    yaw: 0.0
+    what: charging bay
+  receive:
+    x: 2.05
+    y: 1.0
+    yaw: 0.0
+    what: in front of the receiving conveyor
+  ship:
+    x: 2.05
+    y: -1.0
+    yaw: 0.0
+    what: in front of the shipping conveyor
+  wait_nw:
+    x: -2.05
+    y: 1.45
+    yaw: 0.0
+    what: corner, wide
+  wait_ne:
+    x: 2.05
+    y: 1.45
+    yaw: 0.0
+    what: corner, wide
+  wait_sw:
+    x: -2.05
+    y: -1.6
+    yaw: 0.0
+    what: corner, wide
+  wait_se:
+    x: 2.05
+    y: -1.6
+    yaw: 0.0
+    what: corner, wide
+  cross_top:
+    x: 0.0
+    y: 1.45
+    yaw: 0.0
+    what: cross aisle meets the top lane
+  cross_bottom:
+    x: 0.0
+    y: -1.6
+    yaw: 0.0
+    what: cross aisle meets the bottom lane
+  aisle_a_west:
+    x: -2.05
+    y: 0.7
+    yaw: 0.0
+    what: entry of a narrow aisle
+  aisle_a_east:
+    x: 2.05
+    y: 0.7
+    yaw: 3.1416
+    what: entry of a narrow aisle
+  aisle_a_cross:
+    x: 0.0
+    y: 0.7
+    yaw: 0.0
+    what: crossing of two narrow aisles
+  shelf_a_west:
+    x: -0.95
+    y: 0.7
+    yaw: 0.0
+    what: shelf stop in a narrow aisle
+  shelf_a_east:
+    x: 0.95
+    y: 0.7
+    yaw: 0.0
+    what: shelf stop in a narrow aisle
+  aisle_b_west:
+    x: -2.05
+    y: 0.0
+    yaw: 0.0
+    what: entry of a narrow aisle
+  aisle_b_east:
+    x: 2.05
+    y: 0.0
+    yaw: 3.1416
+    what: entry of a narrow aisle
+  aisle_b_cross:
+    x: 0.0
+    y: 0.0
+    yaw: 0.0
+    what: crossing of two narrow aisles
+  shelf_b_west:
+    x: -0.95
+    y: 0.0
+    yaw: 0.0
+    what: shelf stop in a narrow aisle
+  shelf_b_east:
+    x: 0.95
+    y: 0.0
+    yaw: 0.0
+    what: shelf stop in a narrow aisle
+  aisle_c_west:
+    x: -2.05
+    y: -0.7
+    yaw: 0.0
+    what: entry of a narrow aisle
+  aisle_c_east:
+    x: 2.05
+    y: -0.7
+    yaw: 3.1416
+    what: entry of a narrow aisle
+  aisle_c_cross:
+    x: 0.0
+    y: -0.7
+    yaw: 0.0
+    what: crossing of two narrow aisles
+  shelf_c_west:
+    x: -0.95
+    y: -0.7
+    yaw: 0.0
+    what: shelf stop in a narrow aisle
+  shelf_c_east:
+    x: 0.95
+    y: -0.7
+    yaw: 0.0
+    what: shelf stop in a narrow aisle
+edges:
+- from: wait_nw
+  to: cross_top
+  narrow: false
+- from: cross_top
+  to: wait_ne
+  narrow: false
+- from: wait_sw
+  to: cross_bottom
+  narrow: false
+- from: cross_bottom
+  to: wait_se
+  narrow: false
+- from: cross_top
+  to: aisle_a_cross
+  narrow: true
+- from: aisle_a_cross
+  to: aisle_b_cross
+  narrow: true
+- from: aisle_b_cross
+  to: aisle_c_cross
+  narrow: true
+- from: aisle_c_cross
+  to: cross_bottom
+  narrow: true
+- from: wait_nw
+  to: aisle_a_west
+  narrow: false
+- from: aisle_a_west
+  to: aisle_b_west
+  narrow: false
+- from: aisle_b_west
+  to: aisle_c_west
+  narrow: false
+- from: aisle_c_west
+  to: wait_sw
+  narrow: false
+- from: wait_ne
+  to: receive
+  narrow: false
+- from: receive
+  to: aisle_a_east
+  narrow: false
+- from: aisle_a_east
+  to: aisle_b_east
+  narrow: false
+- from: aisle_b_east
+  to: aisle_c_east
+  narrow: false
+- from: aisle_c_east
+  to: ship
+  narrow: false
+- from: ship
+  to: wait_se
+  narrow: false
+- from: charge_1
+  to: wait_nw
+  narrow: false
+- from: charge_2
+  to: aisle_b_west
+  narrow: false
+- from: charge_3
+  to: wait_sw
+  narrow: false
+- from: aisle_a_west
+  to: shelf_a_west
+  narrow: true
+- from: shelf_a_west
+  to: aisle_a_cross
+  narrow: true
+- from: aisle_a_cross
+  to: shelf_a_east
+  narrow: true
+- from: shelf_a_east
+  to: aisle_a_east
+  narrow: true
+- from: aisle_b_west
+  to: shelf_b_west
+  narrow: true
+- from: shelf_b_west
+  to: aisle_b_cross
+  narrow: true
+- from: aisle_b_cross
+  to: shelf_b_east
+  narrow: true
+- from: shelf_b_east
+  to: aisle_b_east
+  narrow: true
+- from: aisle_c_west
+  to: shelf_c_west
+  narrow: true
+- from: shelf_c_west
+  to: aisle_c_cross
+  narrow: true
+- from: aisle_c_cross
+  to: shelf_c_east
+  narrow: true
+- from: shelf_c_east
+  to: aisle_c_east
+  narrow: true

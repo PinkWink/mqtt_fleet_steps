@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<!-- An open cargo bin behind the Pinky Pro body, on its own ball caster.
+     Outer size 0.100 x 0.086 x 0.050 m (the body is 0.114 x 0.088 m). Its rim is 0.085 m above the floor,
+     below the lidar plane (0.125 m): an empty bin does not shade the scan. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:macro name="insert_cargo_bin" params="namespace">
+        <xacro:property name="L" value="0.100"/>
+        <xacro:property name="W" value="0.086"/>
+        <xacro:property name="H" value="0.050"/>
+        <xacro:property name="t" value="0.004"/>
+        <material name="cargo_pink"><color rgba="0.93 0.42 0.66 1"/></material>
+        <material name="cargo_dark"><color rgba="0.20 0.20 0.24 1"/></material>
+
+        <link name="cargo_bin">
+            <!-- floor and four walls -->
+            <visual><origin xyz="0 0 ${t/2}"/><geometry><box size="${L} ${W} ${t}"/></geometry><material name="cargo_dark"/></visual>
+            <visual><origin xyz="${L/2 - t/2} 0 ${H/2}"/><geometry><box size="${t} ${W} ${H}"/></geometry><material name="cargo_pink"/></visual>
+            <visual><origin xyz="${-L/2 + t/2} 0 ${H/2}"/><geometry><box size="${t} ${W} ${H}"/></geometry><material name="cargo_pink"/></visual>
+            <visual><origin xyz="0 ${W/2 - t/2} ${H/2}"/><geometry><box size="${L} ${t} ${H}"/></geometry><material name="cargo_pink"/></visual>
+            <visual><origin xyz="0 ${-W/2 + t/2} ${H/2}"/><geometry><box size="${L} ${t} ${H}"/></geometry><material name="cargo_pink"/></visual>
+            <!-- the hitch to the body -->
+            <visual><origin xyz="${L/2 + 0.004} 0 0.012"/><geometry><box size="0.012 0.030 0.010"/></geometry><material name="cargo_dark"/></visual>
+            <!-- hollow: a parcel can sit inside -->
+            <collision name="bin_floor"><origin xyz="0 0 ${t/2}"/><geometry><box size="${L} ${W} ${t}"/></geometry></collision>
+            <collision name="bin_front"><origin xyz="${L/2 - t/2} 0 ${H/2}"/><geometry><box size="${t} ${W} ${H}"/></geometry></collision>
+            <collision name="bin_back"><origin xyz="${-L/2 + t/2} 0 ${H/2}"/><geometry><box size="${t} ${W} ${H}"/></geometry></collision>
+            <collision name="bin_left"><origin xyz="0 ${W/2 - t/2} ${H/2}"/><geometry><box size="${L} ${t} ${H}"/></geometry></collision>
+            <collision name="bin_right"><origin xyz="0 ${-W/2 + t/2} ${H/2}"/><geometry><box size="${L} ${t} ${H}"/></geometry></collision>
+            <inertial>
+                <origin xyz="0 0 ${H/2}"/>
+                <mass value="0.08"/>
+                <xacro:box_inertia m="0.08" x="${L}" y="${W}" z="${H}"/>
+            </inertial>
+        </link>
+        <!-- bin floor 0.035 m above the ground: base_link is 0.028 m above the ground -->
+        <joint name="${namespace}cargo_bin_fixed_joint" type="fixed">
+            <parent link="base_link"/>
+            <child link="cargo_bin"/>
+            <origin xyz="${-0.079 - L/2} 0 0.007" rpy="0 0 0"/>
+        </joint>
+
+        <!-- a ball that slides: carries the rear of the bin -->
+        <link name="cargo_caster">
+            <visual><geometry><sphere radius="0.0125"/></geometry><material name="cargo_dark"/></visual>
+            <!-- the stem between the ball and the bin floor -->
+            <visual><origin xyz="0 0 0.016"/><geometry><cylinder radius="0.005" length="0.014"/></geometry><material name="cargo_dark"/></visual>
+            <collision><geometry><sphere radius="0.0125"/></geometry></collision>
+            <inertial>
+                <mass value="0.02"/>
+                <xacro:sphere_inertia m="0.02" r="0.0125"/>
+            </inertial>
+        </link>
+        <joint name="${namespace}cargo_caster_fixed_joint" type="fixed">
+            <parent link="cargo_bin"/>
+            <child link="cargo_caster"/>
+            <origin xyz="-0.030 0 -0.0225" rpy="0 0 0"/>
+        </joint>
+        <gazebo reference="${namespace}cargo_caster">
+            <mu1>0.0</mu1>
+            <mu2>0.0</mu2>
+            <kp>10000000.0</kp>
+            <kd>1.0</kd>
+        </gazebo>
+        <gazebo reference="${namespace}cargo_bin"><material>Gazebo/Pink</material></gazebo>
+    </xacro:macro>
+</robot>

@@ -1,0 +1,32 @@
+# Fleet Control for ROS 2 Robots with MQTT, Step by Step
+
+Code for the PinkLAB video course **Fleet Control for ROS 2 Robots with MQTT, Step by Step**:
+three small ROS 2 robots drive in a simulated logistics center, and a fleet control program
+gives them their work. Each robot runs ROS 2 inside. Between the robots and the fleet control
+there is only MQTT.
+
+The repository grows with the episodes.
+
+## What this is, and what it is not
+
+- a small implementation for learning: every part is short enough to read in one sitting
+- not a fleet management product; for real fleets look at tools such as Open-RMF
+- the robots are simulated in Gazebo; no real robot is needed
+
+## Needs
+
+- Ubuntu 24.04
+- from part 2 on: ROS 2 Jazzy and Gazebo (installed in episode 6); a GPU is not required
+
+## Episodes
+
+Each episode has a guide with its commands and tables.
+
+| Episode | Guide |
+|---|---|
+| 2 | [A Broker and the First Message](episodes/02_broker_and_first_message/README.md) |
+
+## License
+
+- code: [PolyForm Noncommercial License 1.0.0](LICENSE)
+- guides (`README.md`, `episodes/`): [CC BY-NC 4.0](LICENSE-docs.md)

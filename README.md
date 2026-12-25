@@ -26,6 +26,7 @@ Each episode has a guide with its commands and tables.
 |---|---|
 | 2 | [A Broker and the First Message](episodes/02_broker_and_first_message/README.md) |
 | 3 | [Topic Design](episodes/03_topic_design/README.md) |
+| 4 | [QoS, Retained Messages and the Last Will](episodes/04_qos_retained_last_will/README.md) |
 
 ## License
 

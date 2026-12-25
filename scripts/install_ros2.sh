@@ -7,7 +7,7 @@ if [ "$(. /etc/os-release && echo "$VERSION_CODENAME")" != "noble" ]; then
   echo "This script is written for Ubuntu 24.04 (noble)."; exit 1
 fi
 
-echo "== 1/3  the package source of ROS 2"
+echo "== 1/2  the package source of ROS 2"
 sudo apt update
 sudo apt install -y curl ca-certificates
 sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
@@ -15,13 +15,12 @@ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-a
   | sudo tee /etc/apt/sources.list.d/ros2.list > /dev/null
 sudo apt update
 
-echo "== 2/3  ROS 2 Jazzy, Nav2, Gazebo and its bridge"
+# one command for all of it: the password is asked only once, at the start of the script
+echo "== 2/2  ROS 2 Jazzy, Nav2, Gazebo and its bridge, the build tools"
 sudo apt install -y \
   ros-jazzy-ros-base ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-ros-gz \
-  ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-rviz2
-
-echo "== 3/3  build tools and Python packages"
-sudo apt install -y python3-colcon-common-extensions python3-yaml python3-paho-mqtt build-essential cmake
+  ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-rviz2 \
+  python3-colcon-common-extensions python3-yaml python3-paho-mqtt build-essential cmake
 
 echo
 echo "Done. In every new terminal:   source /opt/ros/jazzy/setup.bash"

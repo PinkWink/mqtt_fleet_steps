@@ -107,6 +107,7 @@ ros2 topic list | grep -E "robot1/(scan|odom|tf|cmd_vel|amcl_pose)$"
 ```
 
 - more than sixty topics for one robot: most of them are the inside of Nav2
+- a much smaller number on the first try: the ROS 2 daemon, which answers `ros2 topic list`, had just started; run the command again
 - five of them carry what happens between the simulator and Nav2:
 
 | Topic | From | To |
@@ -157,6 +158,7 @@ ros2 run pink_factory go robot1 charge_1
 ## 8. Stop
 
 - `Ctrl + C` in terminal 1; the Gazebo window closes
+- Nav2 may print an error line while it shuts down (`process has died`); nothing is left running
 
 ## Words
 

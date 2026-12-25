@@ -34,6 +34,7 @@ Each episode has a guide with its commands and tables.
 | 9 | [A Ready-Made Bridge](episodes/09_a_ready_made_bridge/README.md) |
 | 10 | [Three Robots](episodes/10_three_robots/README.md) |
 | 11 | [Who Is Alive?](episodes/11_who_is_alive/README.md) |
+| 12 | [A Dashboard](episodes/12_dashboard/README.md) |
 
 ## License
 

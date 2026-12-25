@@ -41,6 +41,7 @@ mosquitto -d
 ```
 
 - `-d`: daemon, the broker runs in the background and prints nothing
+- nothing is printed even if the start fails: if a broker already runs as a service (episode 2, step 3), port 1883 is taken; `pgrep -a mosquitto` shows which one is running
 
 Terminal 2:
 

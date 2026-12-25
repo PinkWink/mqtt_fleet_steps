@@ -34,7 +34,7 @@ New in the repository:
 ./scripts/install_ros2.sh
 ```
 
-- asks for the password once; about 1,300 packages, 10 to 20 minutes
+- asks for the password once; about 1,500 packages, a download of 0.9 GB, 10 to 20 minutes
 - it adds the package source of ROS 2 and installs:
 
 | Package | What it is |
@@ -93,17 +93,21 @@ Terminal 2:
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-ros2 topic list | grep robot1 | head -20
+ros2 topic list | grep -c robot1
+ros2 topic list | grep -E "robot1/(scan|odom|tf|cmd_vel|amcl_pose)$"
 ```
 
 ```
+63
 /robot1/amcl_pose
 /robot1/cmd_vel
 /robot1/odom
 /robot1/scan
 /robot1/tf
-...
 ```
+
+- more than sixty topics for one robot: most of them are the inside of Nav2
+- five of them carry what happens between the simulator and Nav2:
 
 | Topic | From | To |
 |---|---|---|

@@ -81,6 +81,7 @@ class FakeRobot:
         except KeyboardInterrupt:                    # a polite goodbye: no last will, so say "offline" ourselves
             self.client.publish(topic(self.name, "connection"), "offline", qos=QOS["connection"], retain=True).wait_for_publish()
             self.client.disconnect()
+            self.client.loop_stop()                  # wait until the goodbye is really sent: otherwise the broker adds the last will
 
 
 if __name__ == "__main__":

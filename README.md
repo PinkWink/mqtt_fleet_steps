@@ -29,6 +29,7 @@ Each episode has a guide with its commands and tables.
 | 4 | [QoS, Retained Messages and the Last Will](episodes/04_qos_retained_last_will/README.md) |
 | 5 | [MQTT in Python](episodes/05_mqtt_in_python/README.md) |
 | 6 | [A ROS 2 Robot, Ready](episodes/06_a_ros2_robot/README.md) |
+| 7 | [Sending State](episodes/07_sending_state/README.md) |
 
 ## License
 

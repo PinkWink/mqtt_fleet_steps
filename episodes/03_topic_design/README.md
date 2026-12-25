@@ -112,10 +112,10 @@ fleet/robot2/cmd {"goal": "receive"}
 
 ## 6. Three mistakes without an error
 
-Terminal 2: `Ctrl + C`, then
+Terminal 2: `Ctrl + C`, then the filter a program would use for the states:
 
 ```bash
-mosquitto_sub -t "fleet/#" -v
+mosquitto_sub -t "fleet/+/state" -v
 ```
 
 Terminal 3:

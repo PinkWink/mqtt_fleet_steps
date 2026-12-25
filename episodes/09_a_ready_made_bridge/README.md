@@ -67,13 +67,15 @@ mosquitto_sub -t "ros/#" -F "%t %l bytes" -W 3 | sort | uniq -c
 ```
 
 ```
-      1 ros/robot1/amcl_pose 482 bytes
+Timed out
+      1 ros/robot1/amcl_pose 453 bytes
     150 ros/robot1/odom 724 bytes
 ```
 
 - `-F "%t %l bytes"`: print the topic and the length of the payload, not the payload
 - `-W 3`: stop after three seconds; `sort | uniq -c` counts equal lines
-- `odom`: 150 messages in three seconds, 50 per second, as often as ROS 2 publishes it
+- `odom`: about 150 messages in three seconds, 50 per second, as often as ROS 2 publishes it;
+  fewer if the simulation runs slower than real time
 
 The odometry message itself:
 
@@ -118,7 +120,8 @@ mosquitto_pub -t ros/robot1/cmd_vel -m '{"linear": {"x": 0.1}}'
 - `cmd_vel` is a velocity, not a goal: nothing says when to stop, Nav2 is not asked, and
   nobody watches for obstacles
 
-Stop it after a few seconds:
+Stop it after a few seconds. After about ten seconds the robot reaches the first shelf and
+runs into it: nothing stops it.
 
 ```bash
 mosquitto_pub -t ros/robot1/cmd_vel -m '{"linear": {"x": 0.0}}'

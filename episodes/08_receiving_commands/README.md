@@ -105,36 +105,30 @@ result: {'id': 93260, 'goal': 'nowhere', 'ok': False, 'error': 'unknown goal'}
 Terminal 4:
 
 ```bash
-mosquitto_pub -t fleet/robot1/cmd -q 1 -m '{"id": 1, "goal": "ship"}'
+mosquitto_pub -t fleet/robot1/cmd -q 1 -m '{"id": 1, "goal": "charge_1"}'
 mosquitto_sub -t fleet/robot1/state -C 1
 ```
 
 ```
-{"x": 1.97, "y": 0.52, "yaw": -1.56, "battery": 98, "goal": "ship", "status": "moving"}
+{"x": 1.71, "y": 1.32, "yaw": 2.87, "battery": 98, "goal": "charge_1", "status": "moving"}
 ```
 
 - no program of ours on the sending side: any MQTT client can command the robot
-- the state now says where the robot is going: `"goal": "ship"`
+- the state now says where the robot is going: `"goal": "charge_1"`
 
 While it drives:
 
 ```bash
-python3 mqtt/send_cmd.py robot1 charge_1
+python3 mqtt/send_cmd.py robot1 ship
 ```
 
 ```
-sent to robot1: {'id': 93301, 'goal': 'charge_1'}
-result: {'id': 93301, 'goal': 'charge_1', 'ok': False, 'error': 'busy'}
+sent to robot1: {'id': 93301, 'goal': 'ship'}
+result: {'id': 93301, 'goal': 'ship', 'ok': False, 'error': 'busy'}
 ```
 
 - one command at a time: a second one is refused, the first one goes on
-- terminal 2, a little later: `result {"id": 1, "goal": "ship", "ok": true}`
-
-Send the robot home when it has arrived:
-
-```bash
-python3 mqtt/send_cmd.py robot1 charge_1
-```
+- terminal 2, when the robot is back in its bay: `result {"id": 1, "goal": "charge_1", "ok": true}`
 
 ## 7. Stop
 

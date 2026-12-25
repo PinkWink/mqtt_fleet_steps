@@ -133,7 +133,7 @@ mosquitto_pub -t ros/robot1/cmd_vel -m '{"linear": {"x": 0.0}}'
 | the other side needs | ROS 2 knowledge, or ROS 2 itself | an MQTT client and JSON |
 | how often | as often as the ROS 2 topic | once per second |
 | a command | any ROS 2 topic, such as a velocity | a stop name; an answer with `ok` or `error` |
-| online / offline | not by itself | `connection`, with a last will |
+| online / offline | only if a last will is set up in the settings | `connection`, with a last will |
 
 - `mqtt_client` is the right tool to connect ROS 2 with ROS 2 across networks: robots
   to a ROS 2 control room, or two sites

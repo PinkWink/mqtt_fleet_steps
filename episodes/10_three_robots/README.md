@@ -52,10 +52,10 @@ ros2 node list | grep -c robot2
 /robot1/scan
 /robot2/scan
 /robot3/scan
-21
+20
 ```
 
-- every robot has its own lidar topic, its own `tf`, its own Nav2: 21 nodes each
+- every robot has its own lidar topic, its own `tf`, its own Nav2: 20 nodes each
 - the programs are the same three times; only the namespace in front of the names differs
 
 ### Namespace, and real robots
@@ -148,7 +148,8 @@ ros2 run fleet_bridge robot_bridge --ros-args -r __ns:=/robot1
 ```
 
 - a fourth bridge, with the namespace of `robot1`: a second MQTT client with the ID `robot1`
-- terminal 3: `robot1  connection online`, again and again
+- terminal 3: `robot1  connection online`, again and again; the battery in the state jumps
+  between two values, because two programs now send it
 - the broker allows one connection per client ID: the newcomer pushes the old client out,
   the old client connects again and pushes the newcomer out, and so on
 - `Ctrl + C` in terminal 4 ends it

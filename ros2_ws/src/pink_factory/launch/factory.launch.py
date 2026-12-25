@@ -57,7 +57,7 @@ def setup(context):
         TimerAction(period=5.0, actions=[Node(package="pink_factory", executable="factory_io", output="screen")]),
     ]
     if gui:
-        layout = os.path.join(here, "config", "gui.config")           # the 3D view from the south, few panels
+        layout = os.path.join(here, "config", "gui.config")           # the 3D view from above, few panels
         acts.append(ExecuteProcess(cmd=["gz", "sim", "-g", "-v2", "--gui-config", layout], output="screen"))
     with open(os.path.join(navp, "params", "nav2_params.yaml")) as f:
         base = f.read()

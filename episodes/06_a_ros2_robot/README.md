@@ -66,7 +66,7 @@ source install/setup.bash
 ros2 launch pink_factory factory.launch.py
 ```
 
-- a Gazebo window opens: the Pink Factory seen from the south
+- a Gazebo window opens: the Pink Factory seen from above
 - `robot1` stands in the first charging bay on the left
 - wait until the terminal has printed `Managed nodes are active` twice: Nav2 is ready
 

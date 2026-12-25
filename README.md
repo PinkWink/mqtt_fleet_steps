@@ -25,6 +25,7 @@ Each episode has a guide with its commands and tables.
 | Episode | Guide |
 |---|---|
 | 2 | [A Broker and the First Message](episodes/02_broker_and_first_message/README.md) |
+| 3 | [Topic Design](episodes/03_topic_design/README.md) |
 
 ## License
 

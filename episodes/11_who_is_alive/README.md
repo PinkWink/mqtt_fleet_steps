@@ -104,15 +104,17 @@ Terminal 3, second by second:
 
 ```
 robot3  ok       connection online   last state  2.3s
-robot3  silent   connection online   last state  4.3s
-robot3  silent   connection online   last state  6.3s
-robot3  offline  connection offline  last state  8.3s
+robot3  silent   connection online   last state  3.3s
+robot3  silent   connection online   last state  7.3s
+robot3  offline  connection offline  last state 12.3s
 ```
 
 - after 3 seconds without a state our program says `silent`: the broker still believes
   the robot is there
-- after about 7.5 seconds the broker gives up: the bridge promised a sign of life every 5
-  seconds (its keepalive), and the broker waits one and a half times that
+- some seconds later the broker gives up: the bridge promised a sign of life every 5
+  seconds (its keepalive), and the broker waits at least one and a half times that, 7.5
+  seconds. It does not cut the connection at that very moment: here it took about 12
+  seconds, in another run about 8
 - then the last will: `offline`
 
 Let it go on:
@@ -145,7 +147,7 @@ ros2 run fleet_bridge robot_bridge --ros-args -r __ns:=/robot2
 |---|---|---|
 | the bridge ends politely (`Ctrl + C`) | yes, with a goodbye | `offline` at once, sent by the bridge |
 | the bridge is killed | yes, by the operating system | `offline` at once, sent by the broker |
-| the bridge hangs, or the network is gone | no | `silent` after 3 s, `offline` after about 7.5 s |
+| the bridge hangs, or the network is gone | no | `silent` after 3 s, `offline` after about 10 s |
 
 - `offline` comes from the broker's view of the connection; `silent` comes from our own
   clock. A fleet control needs both.

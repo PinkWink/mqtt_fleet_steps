@@ -63,19 +63,17 @@ ros2 launch mqtt_client standalone.launch.xml params_file:=src/fleet_bridge/conf
 Terminal 3:
 
 ```bash
-mosquitto_sub -t "ros/#" -F "%t %l bytes"
+mosquitto_sub -t "ros/#" -F "%t %l bytes" -W 3 | sort | uniq -c
 ```
 
 ```
-ros/robot1/amcl_pose 482 bytes
-ros/robot1/odom 724 bytes
-ros/robot1/odom 724 bytes
-...
+      1 ros/robot1/amcl_pose 482 bytes
+    150 ros/robot1/odom 724 bytes
 ```
 
 - `-F "%t %l bytes"`: print the topic and the length of the payload, not the payload
-- `odom` comes 50 times per second, as often as ROS 2 publishes it
-- `Ctrl + C`
+- `-W 3`: stop after three seconds; `sort | uniq -c` counts equal lines
+- `odom`: 150 messages in three seconds, 50 per second, as often as ROS 2 publishes it
 
 The odometry message itself:
 

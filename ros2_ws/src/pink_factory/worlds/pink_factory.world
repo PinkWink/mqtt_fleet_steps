@@ -14,6 +14,7 @@
     <scene><ambient>0.9 0.9 0.9 1</ambient><background>0.75 0.78 0.82 1</background><grid>false</grid></scene>
     <light type="directional" name="sun">
       <cast_shadows>false</cast_shadows>
+      <visualize>false</visualize>
       <pose>0 0 4 0 0 0</pose>
       <diffuse>1 1 1 1</diffuse>
       <specular>0.3 0.3 0.3 1</specular>

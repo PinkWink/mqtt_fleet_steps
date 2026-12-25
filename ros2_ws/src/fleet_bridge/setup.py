@@ -22,6 +22,7 @@ setup(
         "console_scripts": [
             "state_bridge = fleet_bridge.state_bridge:main",
             "robot_bridge = fleet_bridge.robot_bridge:main",
+            "order_bridge = fleet_bridge.order_bridge:main",
         ],
     },
 )

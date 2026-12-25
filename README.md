@@ -35,6 +35,7 @@ Each episode has a guide with its commands and tables.
 | 10 | [Three Robots](episodes/10_three_robots/README.md) |
 | 11 | [Who Is Alive?](episodes/11_who_is_alive/README.md) |
 | 12 | [A Dashboard](episodes/12_dashboard/README.md) |
+| 13 | [A Task Manager](episodes/13_task_manager/README.md) |
 
 ## License
 

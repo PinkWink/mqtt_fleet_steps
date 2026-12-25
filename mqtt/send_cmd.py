@@ -19,7 +19,7 @@ def main():
     done = threading.Event()
 
     def on_connect(client, userdata, flags, rc):
-        client.subscribe(topic(robot, "result"), qos=QOS["result"])      # listen first, then send
+        client.subscribe(topic(robot, "result"), qos=QOS["result"])   # listen first
 
     def on_subscribe(client, userdata, mid, granted_qos):
         client.publish(topic(robot, "cmd"), json.dumps(cmd), qos=QOS["cmd"])
@@ -27,12 +27,14 @@ def main():
 
     def on_message(client, userdata, msg):
         result = json.loads(msg.payload)
-        if result.get("id") == cmd["id"]:                                 # the answer to our command, not to another one
+        if result.get("id") == cmd["id"]:            # the answer to our command
             print(f"result: {result}", flush=True)
             done.set()
 
     client = mqtt.Client()
-    client.on_connect, client.on_subscribe, client.on_message = on_connect, on_subscribe, on_message
+    client.on_connect = on_connect
+    client.on_subscribe = on_subscribe
+    client.on_message = on_message
     client.connect(BROKER, PORT)
     client.loop_start()
     if not done.wait(timeout=120):

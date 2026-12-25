@@ -13,11 +13,12 @@ from topics import BROKER, PORT, QOS, parts, topic
 
 
 def on_connect(client, userdata, flags, rc):
-    """Called when the broker has answered. Subscribing here means: again after every reconnect."""
+    """Called when the broker has answered. Subscribe here: again after a reconnect."""
     robot = userdata
     for what in ("connection", "state", "result"):
         client.subscribe(topic(robot, what), qos=QOS[what])
-    print(f"connected to {BROKER}:{PORT}, listening to {topic(robot, '...')}", flush=True)
+    print(f"connected to {BROKER}:{PORT}, listening to {topic(robot, '...')}",
+          flush=True)
 
 
 def on_message(client, userdata, msg):
@@ -26,8 +27,10 @@ def on_message(client, userdata, msg):
     text = msg.payload.decode()
     if what == "state":
         s = json.loads(text)
-        text = f"x {s['x']:6.2f}  y {s['y']:6.2f}  battery {s['battery']:5.1f} %  {s['status']}"
-    print(f"{robot:7s} {what:10s} {text}" + ("   (retained)" if msg.retain else ""), flush=True)
+        text = (f"x {s['x']:6.2f}  y {s['y']:6.2f}  "
+                f"battery {s['battery']:5.1f} %  {s['status']}")
+    mark = "   (retained)" if msg.retain else ""
+    print(f"{robot:7s} {what:10s} {text}{mark}", flush=True)
 
 
 def main():

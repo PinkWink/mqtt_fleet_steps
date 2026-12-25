@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""A robot without a robot: it speaks the MQTT side of a robot, and behind it there is only arithmetic.
+"""A robot without a robot: it speaks the MQTT side of a robot, the rest is arithmetic.
 
     python3 mqtt/fake_robot.py robot1
 
 - says "online" (retained) and leaves "offline" as its last will
 - publishes its state once per second
-- takes a command {"id": 1, "goal": "receive"}, moves in a straight line at 0.2 m/s and reports the result
-No ROS 2, no simulator, no map: the position and the battery are computed. From episode 7 on a real ROS 2 robot
-in Gazebo takes this place, with the same topics.
+- takes a command {"id": 1, "goal": "receive"}, moves in a straight line at 0.2 m/s
+  and reports the result
+No ROS 2, no simulator, no map: the position and the battery are computed.
+From episode 7 on a ROS 2 robot in Gazebo takes this place, with the same topics.
 """
 import json
 import math
@@ -18,8 +19,8 @@ import paho.mqtt.client as mqtt
 
 from topics import BROKER, PORT, QOS, topic
 
-STOPS = {"charge": (-2.7, 0.0), "receive": (2.05, 1.0), "ship": (2.05, -1.0)}      # meters
-SPEED = 0.2                                                                         # meters per second
+STOPS = {"charge": (-2.7, 0.0), "receive": (2.05, 1.0), "ship": (2.05, -1.0)}   # meters
+SPEED = 0.2                                                                     # m/s
 
 
 class FakeRobot:
@@ -29,13 +30,13 @@ class FakeRobot:
         self.battery = 100.0
         self.cmd = None                              # the command being carried out
         self.client = mqtt.Client(client_id=name, clean_session=False)
-        self.client.will_set(topic(name, "connection"), "offline", qos=QOS["connection"], retain=True)
+        self.client.will_set(topic(name, "connection"), "offline", qos=1, retain=True)
         self.client.on_connect = self.on_connect
         self.client.on_message = self.on_message
 
     def on_connect(self, client, userdata, flags, rc):
         client.subscribe(topic(self.name, "cmd"), qos=QOS["cmd"])
-        client.publish(topic(self.name, "connection"), "online", qos=QOS["connection"], retain=True)
+        client.publish(topic(self.name, "connection"), "online", qos=1, retain=True)
         print(f"{self.name} is online", flush=True)
 
     def on_message(self, client, userdata, msg):
@@ -48,11 +49,11 @@ class FakeRobot:
 
     def report(self, cmd, ok, **more):
         result = {"id": cmd.get("id"), "goal": cmd.get("goal"), "ok": ok, **more}
-        self.client.publish(topic(self.name, "result"), json.dumps(result), qos=QOS["result"])
+        self.client.publish(topic(self.name, "result"), json.dumps(result), qos=1)
         print(f"{self.name} result {result}", flush=True)
 
     def step(self, dt):
-        """Move toward the goal of the command; the battery loses a little all the time, more while moving."""
+        """Move toward the goal. The battery drains always, faster while moving."""
         self.battery = max(0.0, self.battery - (0.05 if self.cmd else 0.01) * dt)
         if not self.cmd:
             return
@@ -67,21 +68,26 @@ class FakeRobot:
             self.y += (gy - self.y) / dist * SPEED * dt
 
     def state(self):
-        return {"x": round(self.x, 2), "y": round(self.y, 2), "battery": round(self.battery, 1),
-                "status": "moving" if self.cmd else "idle", "goal": self.cmd["goal"] if self.cmd else None}
+        return {"x": round(self.x, 2), "y": round(self.y, 2),
+                "battery": round(self.battery, 1),
+                "status": "moving" if self.cmd else "idle",
+                "goal": self.cmd["goal"] if self.cmd else None}
 
     def run(self):
         self.client.connect(BROKER, PORT, keepalive=10)
-        self.client.loop_start()                     # the network runs in a thread of its own
+        self.client.loop_start()                     # the network gets its own thread
         try:
             while True:
                 time.sleep(1.0)
                 self.step(1.0)
-                self.client.publish(topic(self.name, "state"), json.dumps(self.state()), qos=QOS["state"])
-        except KeyboardInterrupt:                    # a polite goodbye: no last will, so say "offline" ourselves
-            self.client.publish(topic(self.name, "connection"), "offline", qos=QOS["connection"], retain=True).wait_for_publish()
+                text = json.dumps(self.state())
+                self.client.publish(topic(self.name, "state"), text, qos=QOS["state"])
+        except KeyboardInterrupt:                    # a polite goodbye: say "offline"
+            bye = self.client.publish(topic(self.name, "connection"), "offline",
+                                      qos=1, retain=True)
+            bye.wait_for_publish()
             self.client.disconnect()
-            self.client.loop_stop()                  # wait until the goodbye is really sent: otherwise the broker adds the last will
+            self.client.loop_stop()                  # wait until it is really sent
 
 
 if __name__ == "__main__":

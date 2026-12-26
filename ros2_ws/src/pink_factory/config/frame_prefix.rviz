@@ -13,8 +13,8 @@ Visualization Manager:
       Enabled: true
       Show Names: false
       Show Axes: true
-      Show Arrows: true
-      Marker Scale: 0.5
+      Show Arrows: false
+      Marker Scale: 0.3
     - Class: rviz_default_plugins/RobotModel
       Name: RobotModel robot1
       Enabled: true
@@ -35,7 +35,7 @@ Visualization Manager:
         Durability Policy: Volatile
         History Policy: Keep Last
         Depth: 5
-      Size (m): 0.03
+      Size (m): 0.02
       Style: Flat Squares
       Color Transformer: FlatColor
       Color: 255; 80; 160
@@ -59,7 +59,7 @@ Visualization Manager:
         Durability Policy: Volatile
         History Policy: Keep Last
         Depth: 5
-      Size (m): 0.03
+      Size (m): 0.02
       Style: Flat Squares
       Color Transformer: FlatColor
       Color: 80; 200; 255
@@ -73,9 +73,9 @@ Visualization Manager:
     Current:
       Class: rviz_default_plugins/TopDownOrtho
       Name: Current View
-      Scale: 110
-      X: -2.0
-      Y: 0.6
+      Scale: 300
+      X: -1.9
+      Y: 0.9
       Angle: 0
       Target Frame: <Fixed Frame>
 Window Geometry:

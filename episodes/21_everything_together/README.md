@@ -17,6 +17,8 @@ source install/setup.bash
 
 - new: `fleet/task_manager3.py`. It is the task manager of episode 14 without the rule
   "one robot at a time": the traffic manager keeps the robots apart now
+- new: `fleet/traffic_manager4.py`. It is the traffic manager of episode 17, and it
+  prefers the wide lanes: an edge in a narrow aisle counts as twice its length
 
 ## 2. Five terminals
 
@@ -24,7 +26,7 @@ source install/setup.bash
 |---|---|---|
 | 1 | `mosquitto -d` and `ros2 launch pink_factory factory.launch.py n:=3 edge_mode:=true` | 2, 10, 15 |
 | 2 | `ros2 launch fleet_bridge bridges.launch.py n:=3 bridge:=keep_bridge` | 7, 8, 13, 15, 19 |
-| 3 | `python3 fleet/traffic_manager3.py` | 15, 16, 17 |
+| 3 | `python3 fleet/traffic_manager4.py` | 15, 16, 17, 21 |
 | 4 | `python3 fleet/task_manager3.py` | 13, 14, 21 |
 | 5 | `python3 fleet/dashboard.py &` | 11, 12 |
 
@@ -62,9 +64,21 @@ Terminal 3, some lines of many:
 
 - all three robots have an order at once. A robot whose way is taken waits where it
   stands, and goes when the way is free
-- in our run without a window, six tasks were given: five were finished after nine
-  minutes and the sixth robot was on its way home; no order failed and no deadlock was
-  reported. With a window the simulation is slower
+- in our run without a window the three tasks were finished after a little more than
+  five minutes; no order failed and no deadlock was reported. With a window the
+  simulation is slower
+
+### Why the wide lanes
+
+The first recording of this episode used the traffic manager of episode 17 as it was.
+Two tasks were finished. The third robot drove home through a narrow aisle, came too
+close to a shelf and stood there for the rest of the recording.
+
+- in the aisles (0.45 m wide) the position a robot believes can be several centimeters
+  off; we measured 6 to 10 cm against the simulation
+- a robot that follows its path exactly then drives beside the middle of the aisle
+- `traffic_manager4.py` does not cure that. It sends the robots through the aisles less
+  often: with it they took the wide lanes for these tasks
 
 ## 4. What travels where
 
@@ -108,8 +122,9 @@ are kept apart by namespaces: `/robot1/scan`, `/robot2/scan`.
 | a fleet control that survives its own restart | only the bridge keeps its order (episode 19) |
 | encryption in our programs | shown with the tools of Mosquitto only (episode 20) |
 | charging | the battery is a number we compute; nobody sends a robot to charge |
+| driving that never fails | in a narrow aisle a robot can get stuck at a shelf (see above) |
 
 ## Code
 
-- `fleet/task_manager3.py`
+- `fleet/task_manager3.py`, `fleet/traffic_manager4.py`
 - everything else: the files of episodes 5 to 20

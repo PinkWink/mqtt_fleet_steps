@@ -42,6 +42,7 @@ Each episode has a guide with its commands and tables.
 | 17 | [Reserved Ways](episodes/17_reserved_ways/README.md) |
 | 18 | [Our Messages and VDA 5050](episodes/18_vda5050/README.md) |
 | 19 | [When the Connection Breaks](episodes/19_when_the_connection_breaks/README.md) |
+| 20 | [Security](episodes/20_security/README.md) |
 
 ## License
 

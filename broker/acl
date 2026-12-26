@@ -1,0 +1,33 @@
+# Who may do what. A user that is not named here, and a topic that is not listed for
+# a user, gets nothing.
+
+# every robot, by its own name (%u is the user name): it writes what it reports and
+# reads what it is told
+pattern write fleet/%u/connection
+pattern write fleet/%u/state
+pattern write fleet/%u/result
+pattern read fleet/%u/cmd
+pattern read fleet/%u/order
+
+# the programs of the fleet control
+user traffic_manager
+topic read fleet/+/connection
+topic read fleet/+/state
+topic readwrite fleet/+/order
+
+user task_manager
+topic read fleet/+/connection
+topic read fleet/+/state
+topic read fleet/tasks/new
+topic write fleet/+/order
+
+# a person at a terminal: send_order.py, send_cmd.py, task_manager.py add
+user operator
+topic write fleet/+/order
+topic write fleet/+/cmd
+topic read fleet/+/result
+topic write fleet/tasks/new
+
+# somebody who only looks: who.py, listen.py, mosquitto_sub
+user viewer
+topic read fleet/#

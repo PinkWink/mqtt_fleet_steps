@@ -90,7 +90,7 @@ class TrafficManager3(TrafficManager2):
         self.say(f"{name} reserves {' > '.join(way)}{around}")
 
     def send(self, name, trip):
-        """The order so far: the reserved way, released; then the stops still to come."""
+        """The order so far: the reserved way, released; then the stops to come."""
         route, order = trip["route"], trip["order"]
         nodes = [{"nodeId": n, "sequenceId": 2 * i, "released": True,
                   "actions": trip["actions"].get(i, [])} for i, n in enumerate(route)]

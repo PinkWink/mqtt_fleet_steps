@@ -93,9 +93,9 @@ class EdgeBridge(OrderBridge):
         return math.atan2(b[1] - a[1], b[0] - a[0])
 
     def drive(self):
-        """One straight path from where the robot is to the last node of the line."""
+        """One straight path on the edges, from beside the robot to the last node."""
         target = self.ahead()[-1]["nodeId"]
-        (x0, y0), (x1, y1) = self.pose[:2], self.where(target)
+        (x0, y0), (x1, y1) = self.beside(target), self.where(target)
         yaw = self.heading((x0, y0), (x1, y1))
         count = max(2, int(math.hypot(x1 - x0, y1 - y0) / STEP))
         path = Path()
@@ -136,6 +136,23 @@ class EdgeBridge(OrderBridge):
                 self.left.pop(0)                     # nodes on the way, all behind us
         else:
             self.again_at = self.now() + AGAIN       # somebody is in the way: wait
+
+    def beside(self, target):
+        """Where a path starts: the point next to the robot on the line of the edges,
+        from the node behind us to the target. A robot never stands exactly on that
+        line; a path that starts on it brings the robot back to the middle of the
+        aisle. Far from the line (no node behind us yet): where the robot is."""
+        if not self.last_node or self.last_node == target:
+            return self.pose[:2]
+        (ax, ay), (bx, by) = self.where(self.last_node), self.where(target)
+        length = math.hypot(bx - ax, by - ay)
+        ux, uy = (bx - ax) / length, (by - ay) / length
+        along = (self.pose[0] - ax) * ux + (self.pose[1] - ay) * uy
+        beside = abs((self.pose[0] - ax) * uy - (self.pose[1] - ay) * ux)
+        if beside > 0.3:
+            return self.pose[:2]
+        along = max(0.0, min(length - STEP, along))
+        return ax + ux * along, ay + uy * along
 
 
 def main():

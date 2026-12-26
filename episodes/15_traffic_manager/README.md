@@ -34,7 +34,7 @@ ros2 launch pink_factory factory.launch.py n:=2 edge_mode:=true starts:=wait_nw,
 ```
 
 - `edge_mode:=true`: settings of the Nav2 controller for short straight paths (it has to
-  stop within 10 cm of a node)
+  stop within 5 cm of a node)
 - `robot1` starts in the upper left corner, `robot2` in the lower right corner
 
 Terminal 2, when `Nav2 is active for every robot` has come:

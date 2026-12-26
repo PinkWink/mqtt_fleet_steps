@@ -92,7 +92,7 @@ def setup(context):
                     layer["scan"]["topic"] = f"/{ns}/scan"
         if arg("edge_mode") == "true":                       # robots that follow given edges (part 4)
             ctrl = p["controller_server"]["ros__parameters"]
-            ctrl["general_goal_checker"]["xy_goal_tolerance"] = 0.10
+            ctrl["general_goal_checker"]["xy_goal_tolerance"] = 0.05
             ctrl["progress_checker"].update(movement_time_allowance=3.0, required_movement_radius=0.1)
         # the parameter file needs the namespace as its root key: the nodes are /robotN/amcl, ...
         acts.append(TimerAction(period=8.0 + 2.0 * i, actions=[IncludeLaunchDescription(

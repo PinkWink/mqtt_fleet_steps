@@ -26,6 +26,9 @@ source install/setup.bash
   stands (`beside()`, at the end of the file). Before, a robot could enter a narrow aisle
   a few centimeters off its middle and hesitate at the shelf ends
 - changed: with `edge_mode:=true` a robot now stops within 5 cm of a node
+- changed: with `edge_mode:=true` the controller looks 0.7 s ahead for a collision instead
+  of 1 s. In a 45 cm aisle the longer look made a robot stop for the shelves beside it.
+  Shorter than that is not safe: at 0.4 s two robots did not stop for each other
 
 ## 2. Two robots that follow edges
 

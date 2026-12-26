@@ -1,0 +1,87 @@
+# RViz for frame_prefix.launch.py: two robots in one tf tree, told apart by the prefix of their frames.
+Panels: []
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 16
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: false
+      Show Axes: true
+      Show Arrows: true
+      Marker Scale: 0.5
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel robot1
+      Enabled: true
+      Description Source: Topic
+      TF Prefix: robot1
+      Description Topic:
+        Value: /robot1/robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan robot1
+      Enabled: true
+      Topic:
+        Value: /robot1/scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Size (m): 0.03
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 255; 80; 160
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel robot2
+      Enabled: true
+      Description Source: Topic
+      TF Prefix: robot2
+      Description Topic:
+        Value: /robot2/robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan robot2
+      Enabled: true
+      Topic:
+        Value: /robot2/scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Size (m): 0.03
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 80; 200; 255
+  Global Options:
+    Fixed Frame: world
+    Frame Rate: 30
+    Background Color: 48; 48; 48
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 110
+      X: -2.0
+      Y: 0.6
+      Angle: 0
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1502
+  Height: 870
+  X: 200
+  Y: 127
+  Hide Left Dock: true
+  Hide Right Dock: true

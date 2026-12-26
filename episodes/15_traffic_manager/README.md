@@ -82,7 +82,7 @@ Terminal 3:
 15:00:21  robot2 may drive to wait_sw
 ```
 
-In the Gazebo window the two robots enter aisle b from both ends, meet in the middle and
+In the Gazebo window the two robots enter aisle b from both ends, meet inside it and
 stand. The aisle is too narrow to pass, and a robot that follows edges does not drive
 around. They stand until somebody helps.
 

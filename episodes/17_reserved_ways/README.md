@@ -80,8 +80,8 @@ Terminal 3:
 
 In the Gazebo window both robots stop at their shelves, facing each other. `robot1`
 turns into the cross aisle and leaves upwards. `robot2` waits a little, then turns into
-the cross aisle and leaves downwards. With the traffic manager of episode 16 and
-`nodes`, these two orders end in a deadlock.
+the cross aisle and leaves downwards. This is the aisle where episode 16 ended in a
+deadlock.
 
 | Rule of this traffic manager | |
 |---|---|
@@ -166,7 +166,7 @@ python3 fleet/task_manager.py add 3     # terminal 5
 |---|---|
 | no time | a reserved node is taken until the robot has passed it, however far away the robot still is. Reserving a node for a time window would let others use it before |
 | a whole leg at once | long legs keep many nodes taken |
-| deadlock is still possible | two robots that each want the node the other one stands on wait forever. `look_for_deadlock()` of episode 16 still reports it |
+| deadlock is still possible | two robots that each want the node the other one stands on wait forever. The two orders of episode 16 do exactly that: with this traffic manager they end in a deadlock too, after the first leg. `look_for_deadlock()` of episode 16 reports it |
 | nobody makes room | a parked robot is not sent away; somebody has to give it an order |
 | first come, first served | no priorities: an urgent order waits like any other |
 

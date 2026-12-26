@@ -37,6 +37,7 @@ Each episode has a guide with its commands and tables.
 | 12 | [A Dashboard](episodes/12_dashboard/README.md) |
 | 13 | [A Task Manager](episodes/13_task_manager/README.md) |
 | 14 | [The Nearest Robot](episodes/14_nearest_robot/README.md) |
+| 15 | [A Traffic Manager](episodes/15_traffic_manager/README.md) |
 
 ## License
 

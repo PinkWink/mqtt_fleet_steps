@@ -8,15 +8,19 @@ every robot its own tf topic. Here it is the other way round:
     frames   robot1/odom, robot1/base_footprint, ...   robot2/odom, ...
     tf       one topic /tf, one tree for all robots
 
-Two things put the prefix there. The xacro argument "namespace" puts it in front of the
-joints and of the frames the Gazebo plugins publish (odom, base_footprint). It does not
-rename the links, so robot_state_publisher gets the parameter frame_prefix for the
-frames it publishes. The topics are still apart: /robot1/scan, /robot2/scan. A static transform
+Two things put the prefix there. robot_state_publisher has the parameter frame_prefix
+for the frames it publishes (one per link). The frames that the Gazebo plugins write
+(odom and base_footprint of the drive, the frame of the scan) are in the robot
+description, so this launch file writes the prefix into those three tags. The xacro
+argument "namespace" is left empty: in this robot it prefixes the joints and these
+frames but not the links, and with it set the lidar gave no scan when this was tried.
+The topics are still apart: /robot1/scan, /robot2/scan. A static transform
 ties each odom frame to a common frame "world", where the robot starts; with Nav2 the
 frame map and AMCL would do that. No Nav2 here: its parameters would need the frame
 names of each robot (robot1/odom, robot1/base_footprint, ...).
 """
 import os
+import re
 import tempfile
 
 import xacro
@@ -53,11 +57,13 @@ def setup(context):
     for i in range(n):
         ns = f"robot{i + 1}"
         s = stops[f"charge_{i + 1}"]
-        # the prefix goes into the frame names (namespace) and into the Gazebo topics (topic_ns)
         urdf = xacro.process_file(os.path.join(desc, "urdf", "robot.urdf.xacro"), mappings={
-            "namespace": ns + "/", "topic_ns": ns + "/", "is_sim": "True", "camera": "false",
+            "namespace": "", "topic_ns": ns + "/", "is_sim": "True", "camera": "false",
             "cargo_bin": "true", "cam_tilt_deg": "8"}).toxml()
-        # no remapping of /tf: every robot publishes into the same topic, with its prefix
+        # the frames the Gazebo plugins write: odom -> base_footprint, and the frame of the scan
+        for tag in ("frame_id", "child_frame_id", "gz_frame_id"):
+            urdf = re.sub(rf"<{tag}>([^<]+)</{tag}>", rf"<{tag}>{ns}/\1</{tag}>", urdf)
+        # the frames of the links get the prefix here; no remapping of /tf, all robots share it
         acts.append(Node(package="robot_state_publisher", executable="robot_state_publisher", namespace=ns,
                          output="screen", parameters=[{"use_sim_time": True, "robot_description": urdf,
                                                       "frame_prefix": ns + "/"}]))

@@ -40,6 +40,7 @@ Each episode has a guide with its commands and tables.
 | 15 | [A Traffic Manager](episodes/15_traffic_manager/README.md) |
 | 16 | [Deadlock](episodes/16_deadlock/README.md) |
 | 17 | [Reserved Ways](episodes/17_reserved_ways/README.md) |
+| 18 | [Our Messages and VDA 5050](episodes/18_vda5050/README.md) |
 
 ## License
 

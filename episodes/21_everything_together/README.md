@@ -89,7 +89,7 @@ are kept apart by namespaces: `/robot1/scan`, `/robot2/scan`.
 |---|---|---|
 | computers | one | one per robot, and one for the fleet control |
 | ROS 2 between robots | kept apart by namespaces | kept apart by `ROS_DOMAIN_ID`, or by not sharing a network for ROS 2 at all. Different IP addresses alone do not keep two robots apart |
-| namespaces | needed | not needed for this; the name of the robot is then a parameter of the bridge |
+| namespaces | needed to keep the robots apart | not needed for that; the bridge still takes the name of its robot from its namespace (`-r __ns:=/robot1`) |
 | the broker | `localhost` | one address every robot and the fleet control can reach (episode 20) |
 | position | AMCL in a simulated factory | the same Nav2, with a real map, and with errors of its own |
 | `pick` and `drop` | the factory moves the parcel | a lift, a conveyor on the robot, or a person |

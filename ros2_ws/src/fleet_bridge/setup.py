@@ -24,6 +24,7 @@ setup(
             "robot_bridge = fleet_bridge.robot_bridge:main",
             "order_bridge = fleet_bridge.order_bridge:main",
             "edge_bridge = fleet_bridge.edge_bridge:main",
+            "keep_bridge = fleet_bridge.keep_bridge:main",
         ],
     },
 )

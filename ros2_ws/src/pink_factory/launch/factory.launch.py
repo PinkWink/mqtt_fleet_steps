@@ -92,8 +92,11 @@ def setup(context):
                     layer["scan"]["topic"] = f"/{ns}/scan"
         if arg("edge_mode") == "true":                       # robots that follow given edges (part 4)
             ctrl = p["controller_server"]["ros__parameters"]
-            ctrl["general_goal_checker"]["xy_goal_tolerance"], ctrl["FollowPath"]["max_allowed_time_to_collision_up_to_carrot"] = 0.05, 0.7
+            ctrl["general_goal_checker"]["xy_goal_tolerance"] = 0.05
             ctrl["progress_checker"].update(movement_time_allowance=3.0, required_movement_radius=0.1)
+            # narrow aisles: look less far ahead for a collision, turn on the spot before driving, a finer costmap
+            ctrl["FollowPath"].update(max_allowed_time_to_collision_up_to_carrot=0.7, rotate_to_heading_min_angle=0.15)
+            p["local_costmap"]["local_costmap"]["ros__parameters"]["resolution"] = 0.025
         # the parameter file needs the namespace as its root key: the nodes are /robotN/amcl, ...
         acts.append(TimerAction(period=8.0 + 2.0 * i, actions=[IncludeLaunchDescription(
             AnyLaunchDescriptionSource(os.path.join(navp, "launch", "gz_bringup_launch.xml")),

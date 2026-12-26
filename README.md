@@ -39,6 +39,7 @@ Each episode has a guide with its commands and tables.
 | 14 | [The Nearest Robot](episodes/14_nearest_robot/README.md) |
 | 15 | [A Traffic Manager](episodes/15_traffic_manager/README.md) |
 | 16 | [Deadlock](episodes/16_deadlock/README.md) |
+| 17 | [Reserved Ways](episodes/17_reserved_ways/README.md) |
 
 ## License
 

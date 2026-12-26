@@ -36,6 +36,7 @@ Each episode has a guide with its commands and tables.
 | 11 | [Who Is Alive?](episodes/11_who_is_alive/README.md) |
 | 12 | [A Dashboard](episodes/12_dashboard/README.md) |
 | 13 | [A Task Manager](episodes/13_task_manager/README.md) |
+| 14 | [The Nearest Robot](episodes/14_nearest_robot/README.md) |
 
 ## License
 
